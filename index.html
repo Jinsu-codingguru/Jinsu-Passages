@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JISHNU PREMKUMAR // AMANA ACADEMY 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Share+Tech+Mono&family=Rock+Salt&family=Rubik+Dirt&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-green: #00ff88;
+    --neon-pink: #ff0080;
+    --neon-blue: #00cfff;
+    --neon-yellow: #ffe600;
+    --neon-orange: #ff6a00;
+    --spray-red: #ff2244;
+    --spray-white: #f0ece4;
+    --brick: #1a1210;
+    --dark: #0a0a0a;
+    --panel: #13151c;
+    --text: #e8e8e8;
+    --muted: #666;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--neon-green);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100000;
+    transform: translate(-50%, -50%);
+    transition: width 0.15s, height 0.15s, border-color 0.15s;
+    box-shadow: 0 0 10px rgba(0,255,136,0.4);
+  }
+
+  .custom-cursor.hover {
+    width: 32px;
+    height: 32px;
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 20px rgba(255,0,128,0.5);
+  }
+
+  .trail-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: trailFade 0.6s ease-out forwards;
+  }
+
+  @keyframes trailFade {
+    0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  }
+
+  .side-image-container {
+    position: fixed;
+    top: 100px;
+    right: 15px;
+    width: 100px;
+    z-index: 9997;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    pointer-events: none;
+  }
+
+  .side-image-wrapper {
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgba(0,255,136,0.25);
+    overflow: hidden;
+    position: relative;
+    opacity: 0.7;
+    background: rgba(19,21,28,0.9);
+    backdrop-filter: blur(4px);
+  }
+
+  .side-image-wrapper:nth-child(1) { animation: sideFloat1 7s ease-in-out infinite; }
+  .side-image-wrapper:nth-child(2) { animation: sideFloat2 6s ease-in-out infinite; border-color: rgba(255,0,128,0.25); }
+  .side-image-wrapper:nth-child(3) { animation: sideFloat3 8s ease-in-out infinite; border-color: rgba(0,207,255,0.25); }
+
+  .side-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    display: block;
+  }
+
+  .side-image-caption {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin-top: 2px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @keyframes sideFloat1 {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes sideFloat2 {
+    0%, 100% { transform: translateY(0) rotate(1deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+  }
+  @keyframes sideFloat3 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
+  }
+
+  .side-image-left {
+    position: fixed;
+    top: 100px;
+    left: 15px;
+    width: 90px;
+    z-index: 9997;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    pointer-events: none;
+  }
+
+  .side-image-left .side-image-wrapper {
+    width: 90px;
+    height: 90px;
+    border-color: rgba(255,230,0,0.2);
+  }
+
+  .side-image-left .side-image-wrapper:nth-child(2) {
+    border-color: rgba(255,106,0,0.2);
+  }
+
+  .side-image-left .side-image-caption {
+    font-size: 7px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(60,40,30,0.06) 28px, rgba(60,40,30,0.06) 30px),
+      repeating-linear-gradient(90deg, transparent, transparent 58px, rgba(60,40,30,0.04) 58px, rgba(60,40,30,0.04) 60px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.5;
+  }
+
+  .drip-container {
+    position: fixed;
+    top: 56px;
+    left: 0; right: 0;
+    height: 60px;
+    z-index: 999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .drip {
+    position: absolute;
+    width: 3px;
+    border-radius: 0 0 3px 3px;
+    animation: dripFall linear infinite;
+    opacity: 0.7;
+  }
+
+  .drip:nth-child(1) { left: 8%; height: 40px; animation-duration: 6s; background: var(--neon-pink); box-shadow: 0 0 6px var(--neon-pink); }
+  .drip:nth-child(2) { left: 22%; height: 25px; animation-duration: 5s; animation-delay: 1.2s; background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+  .drip:nth-child(3) { left: 35%; height: 50px; animation-duration: 7s; animation-delay: 0.5s; background: var(--neon-yellow); box-shadow: 0 0 6px var(--neon-yellow); }
+  .drip:nth-child(4) { left: 48%; height: 30px; animation-duration: 4.5s; animation-delay: 2s; background: var(--neon-blue); box-shadow: 0 0 6px var(--neon-blue); }
+  .drip:nth-child(5) { left: 61%; height: 45px; animation-duration: 6.5s; animation-delay: 0.8s; background: var(--neon-orange); box-shadow: 0 0 6px var(--neon-orange); }
+  .drip:nth-child(6) { left: 74%; height: 35px; animation-duration: 5.5s; animation-delay: 1.5s; background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+  .drip:nth-child(7) { left: 87%; height: 28px; animation-duration: 4s; animation-delay: 3s; background: var(--spray-red); box-shadow: 0 0 6px var(--spray-red); }
+  .drip:nth-child(8) { left: 15%; height: 55px; animation-duration: 8s; animation-delay: 2.5s; background: var(--neon-pink); box-shadow: 0 0 6px var(--neon-pink); }
+  .drip:nth-child(9) { left: 55%; height: 20px; animation-duration: 3.5s; animation-delay: 4s; background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+  .drip:nth-child(10) { left: 92%; height: 38px; animation-duration: 6s; animation-delay: 1s; background: var(--neon-yellow); box-shadow: 0 0 6px var(--neon-yellow); }
+
+  @keyframes dripFall {
+    0% { transform: translateY(0) scaleY(1); opacity: 0.7; }
+    60% { transform: translateY(20px) scaleY(1.3); opacity: 0.5; }
+    100% { transform: translateY(50px) scaleY(1.6); opacity: 0; }
+  }
+
+  .spray-tag {
+    position: absolute;
+    font-family: 'Rubik Spray Paint', cursive;
+    opacity: 0.04;
+    pointer-events: none;
+    transform: rotate(var(--rot, -5deg));
+    user-select: none;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 2px solid var(--neon-green);
+    box-shadow: 0 2px 20px rgba(0,255,136,0.15);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 1.5rem;
+    color: var(--neon-green);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px var(--neon-green), 0 0 30px rgba(0,255,136,0.3);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s, text-shadow 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 2rem 3rem;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: grid-drift 20s linear infinite;
+  }
+
+  @keyframes grid-drift {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+  }
+
+  .hero-glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%);
+    top: -100px; left: -200px;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,0,128,0.08) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+    animation: pulse 5s ease-in-out infinite reverse;
+  }
+
+  .hero-glow-3 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,230,0,0.06) 0%, transparent 70%);
+    top: 30%; right: 10%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.5; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: flicker 3s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 92%, 100% { opacity: 1; }
+    93% { opacity: 0.2; }
+    94% { opacity: 1; }
+    95% { opacity: 0.4; }
+    96% { opacity: 1; }
+    97% { opacity: 0.6; }
+    98% { opacity: 1; }
+  }
+
+  /* ===== FIXED HERO NAME ===== */
+  .hero-name {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    line-height: 1.1;
+    letter-spacing: 4px;
+    color: var(--spray-white);
+    text-shadow:
+      0 0 10px rgba(0,255,136,0.6),
+      0 0 30px rgba(0,255,136,0.3);
+    animation: nameGlow 3s ease-in-out infinite alternate;
+    position: relative;
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  .hero-name::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-pink), var(--neon-blue), transparent);
+    animation: underlineGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes nameGlow {
+    from {
+      text-shadow:
+        0 0 10px rgba(0,255,136,0.6),
+        0 0 30px rgba(0,255,136,0.3);
+    }
+    to {
+      text-shadow:
+        0 0 15px rgba(255,0,128,0.6),
+        0 0 40px rgba(255,0,128,0.3);
+    }
+  }
+
+  @keyframes underlineGlow {
+    from { opacity: 0.5; filter: blur(1px); }
+    to { opacity: 1; filter: blur(0px); }
+  }
+
+  .hero-spray {
+    font-family: 'Rubik Spray Paint', cursive;
+    font-size: clamp(1rem, 3vw, 2rem);
+    color: var(--neon-yellow);
+    text-shadow: 3px 3px 0 var(--neon-orange), 0 0 30px rgba(255,230,0,0.3);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin: 0.8rem 0 1.5rem;
+    animation: sprayWobble 4s ease-in-out infinite;
+  }
+
+  @keyframes sprayWobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    25% { transform: rotate(-1deg) scale(1.02); }
+    75% { transform: rotate(-3deg) scale(0.98); }
+  }
+
+  .hero-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-meta span {
+    color: var(--neon-blue);
+    text-shadow: 0 0 8px var(--neon-blue);
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    padding: 0.4rem 1rem;
+    border: 2px solid;
+    text-transform: uppercase;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .badge:hover { transform: scale(1.1) rotate(-2deg); }
+
+  .badge-green { border-color: var(--neon-green); color: var(--neon-green); box-shadow: 0 0 10px rgba(0,255,136,0.2); }
+  .badge-pink  { border-color: var(--neon-pink);  color: var(--neon-pink);  box-shadow: 0 0 10px rgba(255,0,128,0.2); }
+  .badge-blue  { border-color: var(--neon-blue);  color: var(--neon-blue);  box-shadow: 0 0 10px rgba(0,207,255,0.2); }
+  .badge-yellow { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 10px rgba(255,230,0,0.2); }
+
+  .scroll-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 6rem;
+    line-height: 1;
+    opacity: 0.06;
+    position: absolute;
+    left: -0.5rem;
+    top: 5rem;
+    letter-spacing: -2px;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 3px;
+  }
+
+  .section-spray {
+    font-family: 'Rubik Spray Paint', cursive;
+    font-size: 1.1rem;
+    transform: rotate(-1deg);
+    display: inline-block;
+    margin-top: 0.3rem;
+  }
+
+  #about .section-label { color: var(--neon-green); }
+  #about .section-title { color: var(--text); }
+  #about .section-title span { color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+  #about .section-spray { color: var(--neon-yellow); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover { transform: translateY(-3px); }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    width: 2px;
+    height: 0;
+    transition: height 0.6s ease;
+    opacity: 0.5;
+  }
+
+  .card:hover::after { height: 30px; }
+
+  .card-green::before { background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+  .card-green::after { background: var(--neon-green); left: 20%; box-shadow: 0 0 6px var(--neon-green); }
+  .card-green:hover { box-shadow: 0 5px 30px rgba(0,255,136,0.1); }
+
+  .card-pink::before { background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); }
+  .card-pink::after { background: var(--neon-pink); left: 60%; box-shadow: 0 0 6px var(--neon-pink); }
+  .card-pink:hover { box-shadow: 0 5px 30px rgba(255,0,128,0.1); }
+
+  .card-blue::before { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+  .card-blue::after { background: var(--neon-blue); left: 40%; box-shadow: 0 0 6px var(--neon-blue); }
+  .card-blue:hover { box-shadow: 0 5px 30px rgba(0,207,255,0.1); }
+
+  .card-yellow::before { background: var(--neon-yellow); box-shadow: 0 0 15px var(--neon-yellow); }
+  .card-yellow::after { background: var(--neon-yellow); left: 75%; box-shadow: 0 0 6px var(--neon-yellow); }
+  .card-yellow:hover { box-shadow: 0 5px 30px rgba(255,230,0,0.1); }
+
+  .card-orange::before { background: var(--neon-orange); box-shadow: 0 0 15px var(--neon-orange); }
+  .card-orange::after { background: var(--neon-orange); left: 30%; box-shadow: 0 0 6px var(--neon-orange); }
+  .card-orange:hover { box-shadow: 0 5px 30px rgba(255,106,0,0.1); }
+
+  .card-title {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .card-green .card-title { color: var(--neon-green); }
+  .card-pink .card-title { color: var(--neon-pink); }
+  .card-blue .card-title { color: var(--neon-blue); }
+  .card-yellow .card-title { color: var(--neon-yellow); }
+  .card-orange .card-title { color: var(--neon-orange); }
+
+  .card p {
+    font-size: 0.82rem;
+    line-height: 1.85;
+    color: #aaa;
+  }
+
+  .card p + p { margin-top: 1rem; }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.25rem 0.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 0.2s;
+  }
+
+  .tag:hover { transform: scale(1.1) rotate(-3deg); }
+
+  .tag-green { background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.3); color: var(--neon-green); }
+  .tag-pink  { background: rgba(255,0,128,0.08); border: 1px solid rgba(255,0,128,0.3); color: var(--neon-pink); }
+  .tag-blue  { background: rgba(0,207,255,0.08); border: 1px solid rgba(0,207,255,0.3); color: var(--neon-blue); }
+  .tag-yellow { background: rgba(255,230,0,0.08); border: 1px solid rgba(255,230,0,0.3); color: var(--neon-yellow); }
+  .tag-orange { background: rgba(255,106,0,0.08); border: 1px solid rgba(255,106,0,0.3); color: var(--neon-orange); }
+
+  .goals-list {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+
+  .goals-list li {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #aaa;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .goals-list li span.arrow { color: var(--neon-blue); flex-shrink: 0; }
+
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-pink), var(--neon-blue), transparent);
+    margin: 0 2rem;
+    box-shadow: 0 0 10px rgba(0,255,136,0.3);
+    position: relative;
+  }
+
+  .divider::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--neon-green);
+  }
+
+  #claim .section-label { color: var(--neon-pink); }
+  #claim .section-title span { color: var(--neon-pink); text-shadow: 0 0 20px rgba(255,0,128,0.5); }
+  #claim .section-spray { color: var(--neon-green); }
+
+  .claim-statement {
+    background: var(--panel);
+    border-left: 4px solid var(--neon-pink);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .claim-statement::before {
+    content: '"';
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 10rem;
+    color: var(--neon-pink);
+    opacity: 0.08;
+    position: absolute;
+    top: -2rem; left: 1rem;
+    line-height: 1;
+  }
+
+  .claim-text {
+    font-family: 'Rubik Spray Paint', cursive;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: var(--text);
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+
+  .claim-text em {
+    color: var(--neon-pink);
+    font-style: normal;
+    text-shadow: 0 0 10px rgba(255,0,128,0.4);
+  }
+
+  .claim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .work-sample {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .work-sample:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,0,128,0.3);
+  }
+
+  .work-sample-num {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 3.5rem;
+    color: var(--neon-pink);
+    opacity: 0.12;
+    position: absolute;
+    top: 0.3rem; right: 0.8rem;
+    line-height: 1;
+  }
+
+  .work-sample-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .work-sample-title {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .work-sample p {
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: #888;
+  }
+
+  .work-sample .tag { margin-top: 0.8rem; display: inline-block; }
+
+  #design .section-label { color: var(--neon-blue); }
+  #design .section-title span { color: var(--neon-blue); text-shadow: 0 0 20px rgba(0,207,255,0.5); }
+  #design .section-spray { color: var(--neon-pink); }
+
+  .principles-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .principle-card {
+    background: var(--panel);
+    border: 1px solid rgba(0,207,255,0.15);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .principle-card:hover {
+    border-color: var(--neon-blue);
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 10px 30px rgba(0,207,255,0.1);
+  }
+
+  .principle-card::after {
+    content: attr(data-num);
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 7rem;
+    color: var(--neon-blue);
+    opacity: 0.04;
+    position: absolute;
+    bottom: -1.5rem; right: 0.3rem;
+    line-height: 1;
+  }
+
+  .principle-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+
+  .principle-name {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--neon-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .principle-card p { font-size: 0.75rem; line-height: 1.75; color: #888; }
+
+  .habits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .habit-card {
+    background: var(--panel);
+    border: 1px solid rgba(255,230,0,0.12);
+    padding: 1.5rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .habit-card:hover {
+    border-color: var(--neon-yellow);
+    transform: translateY(-4px) rotate(0.5deg);
+    box-shadow: 0 10px 30px rgba(255,230,0,0.08);
+  }
+
+  .habit-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--neon-yellow);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .habit-name {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .habit-card p { font-size: 0.73rem; line-height: 1.75; color: #888; }
+
+  .subsection-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--neon-yellow);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    margin-top: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .subsection-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,230,0,0.3), transparent);
+  }
+
+  #expedition .section-label { color: var(--neon-orange); }
+  #expedition .section-title span { color: var(--neon-orange); text-shadow: 0 0 20px rgba(255,106,0,0.5); }
+  #expedition .section-spray { color: var(--neon-blue); }
+
+  .process-timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--neon-orange), var(--neon-pink), transparent);
+    box-shadow: 0 0 8px rgba(255,106,0,0.3);
+  }
+
+  .process-step {
+    position: relative;
+    padding: 1.2rem 1.5rem;
+    background: var(--panel);
+    border: 1px solid rgba(255,106,0,0.1);
+    margin-bottom: 1rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .process-step:hover {
+    border-color: rgba(255,106,0,0.4);
+    transform: translateX(5px);
+  }
+
+  .process-step::before {
+    content: '';
+    position: absolute;
+    left: -2.1rem; top: 50%;
+    transform: translateY(-50%);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--neon-orange);
+    box-shadow: 0 0 12px var(--neon-orange);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { box-shadow: 0 0 8px var(--neon-orange); }
+    50% { box-shadow: 0 0 20px var(--neon-orange), 0 0 40px rgba(255,106,0,0.3); }
+  }
+
+  .process-step-title {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--neon-orange);
+    margin-bottom: 0.3rem;
+  }
+
+  .process-step p { font-size: 0.75rem; line-height: 1.75; color: #888; }
+
+  .expedition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  footer {
+    border-top: 2px solid rgba(0,255,136,0.15);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(0,255,136,0.03) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(255,0,128,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ===== FIXED FOOTER NAME ===== */
+  .footer-name {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    letter-spacing: 6px;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(0,255,136,0.25);
+    text-shadow: 0 0 30px rgba(0,255,136,0.1);
+    margin-bottom: 1rem;
+    animation: footerGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes footerGlow {
+    from { -webkit-text-stroke-color: rgba(0,255,136,0.2); }
+    to { -webkit-text-stroke-color: rgba(255,0,128,0.25); }
+  }
+
+  .footer-spray {
+    font-family: 'Rubik Spray Paint', cursive;
+    font-size: 1.3rem;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 15px rgba(255,230,0,0.4), 2px 2px 0 var(--neon-orange);
+    margin-bottom: 0.75rem;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+
+  .footer-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+  }
+
+  .footer-quote {
+    font-family: 'Rubik Spray Paint', cursive;
+    font-size: 1rem;
+    color: var(--neon-green);
+    margin-top: 1.5rem;
+    opacity: 0.6;
+    text-shadow: 0 0 10px rgba(0,255,136,0.3);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .spray-in {
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.8s ease, filter 0.8s ease;
+  }
+
+  .spray-in.visible {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  .card a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,207,255,0.3);
+    transition: border-color 0.2s, text-shadow 0.2s;
+  }
+
+  .card a:hover {
+    border-color: var(--neon-blue);
+    text-shadow: 0 0 8px rgba(0,207,255,0.5);
+  }
+
+  @media (max-width: 768px) {
+    .about-grid, .claim-grid, .expedition-grid { grid-template-columns: 1fr; }
+    .principles-row, .habits-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .drip-container { display: none; }
+    .spray-tag { display: none; }
+    .side-image-container, .side-image-left { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="custom-cursor" id="cursor"></div>
+
+<div class="drip-container">
+  <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+  <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+  <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+  <div class="drip"></div>
+</div>
+
+<div class="side-image-container">
+  <div class="side-image-wrapper">
+    <img src="https://cdn.worldvectorlogo.com/logos/scratch-1.svg" alt="Scratch" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Rubik Dirt;font-size:28px;color:#4D97FF;&quot;>S</div>'">
+  </div>
+  <div class="side-image-caption">SCRATCH</div>
+  <div class="side-image-wrapper">
+    <img src="https://cdn.worldvectorlogo.com/logos/javascript-1.svg" alt="JavaScript" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Rubik Dirt;font-size:28px;color:#F7DF1E;&quot;>JS</div>'">
+  </div>
+  <div class="side-image-caption">JAVASCRIPT</div>
+  <div class="side-image-wrapper">
+    <img src="https://cdn.worldvectorlogo.com/logos/html-1.svg" alt="HTML" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Rubik Dirt;font-size:28px;color:#E34F26;&quot;>H5</div>'">
+  </div>
+  <div class="side-image-caption">HTML / CSS</div>
+</div>
+
+<div class="side-image-left">
+  <div class="side-image-wrapper">
+    <img src="https://cdn.worldvectorlogo.com/logos/python-5.svg" alt="Python" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Rubik Dirt;font-size:28px;color:#3776AB;&quot;>PY</div>'">
+  </div>
+  <div class="side-image-caption">PYTHON</div>
+  <div class="side-image-wrapper">
+    <img src="https://cdn.worldvectorlogo.com/logos/react-2.svg" alt="React" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Rubik Dirt;font-size:28px;color:#61DAFB;&quot;>RE</div>'">
+  </div>
+  <div class="side-image-caption">REACT</div>
+</div>
+
+<div class="spray-tag" style="top:15%; left:5%; font-size:4rem; --rot:-8deg; color:var(--neon-green);">JP</div>
+<div class="spray-tag" style="top:45%; right:3%; font-size:3rem; --rot:6deg; color:var(--neon-pink);">2025</div>
+<div class="spray-tag" style="top:75%; left:8%; font-size:2.5rem; --rot:-4deg; color:var(--neon-blue);">AMANA</div>
+<div class="spray-tag" style="top:30%; right:8%; font-size:2rem; --rot:10deg; color:var(--neon-yellow);">BUILT DIFFERENT</div>
+
+<nav>
+  <div class="nav-logo">JP // 2025</div>
+  <ul class="nav-links">
+    <li><a href="#about">01_ABOUT</a></li>
+    <li><a href="#claim">02_CLAIM</a></li>
+    <li><a href="#design">03_PRINCIPLES</a></li>
+    <li><a href="#expedition">04_EXPEDITION</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-glow-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">// AMANA ACADEMY &mdash; PASSAGE PRESENTATION &mdash; 2025 //</div>
+    <h1 class="hero-name">JISHNU PREMKUMAR</h1>
+    <div class="hero-spray">8th Grade &bull; Changemaker &bull; Future White Hat &bull; Code Architect</div>
+    <div class="hero-meta">NJHS VP &nbsp;&bull;&nbsp; <span>TECH FAIR WINNER</span> &nbsp;&bull;&nbsp; BACKEND DEV IN TRAINING</div>
+    <div class="hero-badges">
+      <span class="badge badge-green">&#9881; Graphic Design</span>
+      <span class="badge badge-pink">&#9889; Animation</span>
+      <span class="badge badge-blue">&#128274; Ethical Hacking</span>
+      <span class="badge badge-yellow">&#127918; Indie Games</span>
+    </div>
+    <div class="scroll-hint">&#9660; SCROLL TO EXPLORE &#9660;</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="section-num">01</div>
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">// WHO AM I</div>
+      <h2 class="section-title">ABOUT <span>ME</span></h2>
+      <div class="section-spray" style="color:var(--neon-yellow)">real ones know &#128171;</div>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="card card-green reveal spray-in">
+      <div class="card-title">MY STORY</div>
+      <p>My name is Jishnu Premkumar and I'm a proud 8th grader at Amana Academy. Growing up as a South Asian student, I've always been deeply passionate about education &mdash; not just as a path to success, but as a way to understand and engage with the world around me.</p>
+      <p>Amana has been a place where that passion found a home, with its diverse community reflecting the kind of inclusive environment I believe in. As someone who values representation, I've been inspired by the fact that Amana celebrates students of many backgrounds, including those who share my heritage.</p>
+      <div class="tags-row">
+        <span class="tag tag-green">South Asian</span>
+        <span class="tag tag-green">Diversity Advocate</span>
+        <span class="tag tag-green">8th Grade</span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+      <div class="card card-blue reveal spray-in">
+        <div class="card-title">INTERESTS & HOBBIES</div>
+        <p>Outside of school, my biggest interests are indie video games and ethical hacking. I love indie games for their creativity and the way small teams can build something truly meaningful. Ethical hacking fascinates me because it sits right at the intersection of problem-solving, logic, and real-world impact.</p>
+        <div class="tags-row">
+          <span class="tag tag-blue">&#127918; Indie Games</span>
+          <span class="tag tag-blue">&#128274; Ethical Hacking</span>
+          <span class="tag tag-blue">&#128187; Coding</span>
+        </div>
+      </div>
+
+      <div class="card card-pink reveal spray-in">
+        <div class="card-title">EXTRACURRICULARS</div>
+        <p>I serve as the <strong style="color:var(--neon-pink)">Vice President</strong> of Amana's NJHS chapter, a role that reflects my commitment to leadership and academic excellence. I've also earned recognition at Tech Fair, winning in both the <strong style="color:var(--neon-pink)">Graphic Design</strong> and <strong style="color:var(--neon-pink)">Animation</strong> categories.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+    <div class="card card-yellow reveal spray-in">
+      <div class="card-title">GOALS</div>
+      <ul class="goals-list">
+        <li><span class="arrow">&#10148;</span> <span><strong style="color:var(--neon-yellow)">SHORT TERM:</strong> Pass all classes with straight A's and maintain academic excellence throughout 8th grade.</span></li>
+        <li><span class="arrow">&#10148;</span> <span><strong style="color:var(--neon-yellow)">LONG TERM:</strong> Sharpen my skills in Java and HTML to become a stronger, more versatile programmer.</span></li>
+        <li><span class="arrow">&#10148;</span> <span><strong style="color:var(--neon-yellow)">FUTURE:</strong> Build a career as a backend web developer or white hat hacker &mdash; using tech to protect, not exploit.</span></li>
+      </ul>
+    </div>
+
+    <div class="card card-green reveal spray-in" style="border-color:rgba(0,255,136,0.2);">
+      <div class="card-title">CHANGEMAKER VISION</div>
+      <p>I want to change the way the world sees South Asians &mdash; breaking stereotypes and showing that our community is creative, technical, and full of future leaders. Every project I take on, every competition I enter, and every line of code I write is a step toward that vision.</p>
+      <p style="margin-top:1rem; font-family:'Rubik Spray Paint',cursive; font-size:1.1rem; color:var(--neon-green); text-shadow: 0 0 10px rgba(0,255,136,0.3);">"Represent. Create. Inspire." &#128171;</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="claim">
+  <div class="section-num">02</div>
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label" style="color:var(--neon-pink)">&#9670; MY JOURNEY</div>
+      <h2 class="section-title">CLAIM & <span style="color:var(--neon-pink)">GROWTH</span></h2>
+      <div class="section-spray" style="color:var(--neon-green)">leveled up fr &#128293;</div>
+    </div>
+  </div>
+
+  <div class="claim-statement reveal spray-in">
+    <div class="claim-text">"I am a <em>technical-minded individual that strives to outperform in any way, shape, or form.</em>"</div>
+  </div>
+
+  <div class="card card-pink reveal spray-in" style="margin-bottom:2rem;">
+    <div class="card-title">THE CHALLENGE THAT SHAPED ME</div>
+    <p>One of the biggest challenges I've faced at Amana is stepping into leadership roles before I felt fully ready. Becoming Vice President of NJHS pushed me to speak up in rooms full of people, organize events, and represent my peers &mdash; all things that didn't come naturally at first. But each challenge taught me that growth doesn't wait until you're comfortable.</p>
+    <p>That discomfort is exactly what my "I am" statement is about: <strong style="color:var(--neon-pink)">I outperform through the unfamiliar.</strong> Whether it was presenting in front of a crowd, learning a new programming concept, building a website for my community, building a website for my community, or pushing through a competitive Tech Fair, every obstacle became an opportunity to prove that I can go beyond what's expected.</p>
+  </div>
+
+  <div class="claim-grid">
+    <div class="work-sample reveal spray-in">
+      <div class="work-sample-num">01</div>
+      <div class="work-sample-label">// WORK SAMPLE 01 &mdash; WHERE I STARTED</div>
+      <div class="work-sample-title">Community Connect Hub &mdash; Website for the Homeless</div>
+      <p>I designed and built <strong style="color:var(--neon-pink)">Community Connect Hub</strong>, a website dedicated to connecting homeless individuals with vital resources, shelters, food banks, and support services. This was my first major web project &mdash; translating a real-world need into a functional, accessible digital platform. It taught me that code isn't just about logic; it's about people. <a href="https://communityconnecthub.base44.app/" target="_blank">communityconnecthub.base44.app</a></p>
+      <span class="tag tag-pink">Web Design</span>
+      <span class="tag tag-pink">Social Impact</span>
+      <span class="tag tag-pink">Community Service</span>
+    </div>
+
+    <div class="work-sample reveal spray-in">
+      <div class="work-sample-num">02</div>
+      <div class="work-sample-label">// WORK SAMPLE 02 &mdash; HOW I GREW</div>
+      <div class="work-sample-title">"Humanity Man vs the Clankers" &mdash; Tech Fair Animation</div>
+      <p>By 8th grade, I'd leveled up dramatically. My Tech Fair animation <strong style="color:var(--neon-green)">"Humanity Man vs the Clankers"</strong> was a 6-minute epic built entirely in Scratch &mdash; featuring frame-by-frame animation, original character designs, a multi-act storyline inspired by Undertale, and a team collaboration with Zorain (Humanity Man), Aria (Evil Genius), and Princeton (Clankers). The project taught me iterative refinement, storyboarding, and how to lead a creative team. We placed 3rd after losing to an AI-generated project, but the skill growth was first-place worthy. <a href="https://scratch.mit.edu/projects/1209778278/" target="_blank">View on Scratch</a></p>
+      <span class="tag tag-green">Animation</span>
+      <span class="tag tag-green">Storyboarding</span>
+      <span class="tag tag-green">Team Leadership</span>
+    </div>
+  </div>
+
+  <div class="card card-blue reveal spray-in" style="margin-top:1.5rem;">
+    <div class="card-title">GROWTH IN ARABIC &mdash; CULTURAL JOBS PROJECT</div>
+    <p>For my Arabic class project, I researched and presented on <strong style="color:var(--neon-blue)">cultural jobs and professions across the Arab world</strong> &mdash; exploring how traditional crafts, modern industries, and cultural heritage shape career paths in Arabic-speaking communities. I learned key Arabic vocabulary related to professions, practiced reading and writing job titles and descriptions, and presented my findings to the class. This project deepened my appreciation for how language and culture intersect with the working world, and it strengthened my ability to communicate technical and cultural ideas across languages &mdash; a skill that will serve me as a global developer.</p>
+    <div class="tags-row">
+      <span class="tag tag-blue">Arabic Language</span>
+      <span class="tag tag-blue">Cultural Research</span>
+      <span class="tag tag-blue">Presentation Skills</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="design">
+  <div class="section-num">03</div>
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label" style="color:var(--neon-blue)">&#9670; MY PRINCIPLES</div>
+      <h2 class="section-title">DESIGN & <span style="color:var(--neon-blue)">HABITS</span></h2>
+      <div class="section-spray" style="color:var(--neon-pink)">built different &#128293;</div>
+    </div>
+  </div>
+
+  <div class="subsection-label" style="color:var(--neon-blue)">&#9670; DESIGN PRINCIPLES MASTERED</div>
+
+  <div class="principles-row">
+    <div class="principle-card reveal" data-num="1">
+      <div class="principle-icon">&#127912;</div>
+      <div class="principle-name">VISUAL HIERARCHY</div>
+      <p>In my Tech Fair Graphic Design entry, I learned that the viewer's eye needs a path. By using size contrast, bold color accents, and strategic whitespace, I guided attention exactly where I wanted it. This principle now drives every interface I design &mdash; the most important information should always hit first.</p>
+    </div>
+    <div class="principle-card reveal" data-num="2">
+      <div class="principle-icon">&#128300;</div>
+      <div class="principle-name">ITERATIVE REFINEMENT</div>
+      <p>My animation work taught me that the first draft is never the final product. I went through dozens of iterations on timing, easing, and frame transitions before my Tech Fair piece felt alive. This habit of refining &mdash; testing, getting feedback, adjusting &mdash; is exactly how I approach coding: build, debug, improve, repeat.</p>
+    </div>
+    <div class="principle-card reveal" data-num="3">
+      <div class="principle-icon">&#128274;</div>
+      <div class="principle-name">SECURITY-FIRST THINKING</div>
+      <p>Through ethical hacking, I've learned to think about systems the way an attacker would &mdash; not to exploit, but to protect. Every backend I build in the future will be designed with security baked in from the start, not bolted on as an afterthought. This principle will define my career as a white hat hacker.</p>
+    </div>
+  </div>
+
+  <div class="subsection-label">&#9670; HIGH FIVE HABITS</div>
+
+  <div class="habits-grid">
+    <div class="habit-card reveal">
+      <div class="habit-label">// HABIT 01</div>
+      <div class="habit-name">PERSEVERANCE</div>
+      <p>When I ran for NJHS Vice President, I was nervous &mdash; public speaking wasn't my strength. But I prepared, practiced, and pushed through the discomfort. When we lost at Tech Fair to an AI-generated project, I didn't quit &mdash; I doubled down on what made our work human. Perseverance means showing up again and again, especially when things don't go your way.</p>
+    </div>
+    <div class="habit-card reveal">
+      <div class="habit-label">// HABIT 02</div>
+      <div class="habit-name">COURAGE</div>
+      <p>Building Community Connect Hub took courage &mdash; putting a real project out into the world for real people to use. Leading a team for the animation project took courage &mdash; trusting others with my creative vision. Stepping into the VP role took courage &mdash; standing in front of my peers and asking them to believe in me. Courage isn't the absence of fear; it's building anyway.</p>
+    </div>
+    <div class="habit-card reveal">
+      <div class="habit-label">// HABIT 03</div>
+      <div class="habit-name">RESPONSIBILITY</div>
+      <p>As NJHS Vice President, I'm responsible for representing my chapter and organizing events that matter. As a developer, I'm responsible for building things that work &mdash; and building them ethically. Whether it's a website for the homeless, an animation for Tech Fair, or a cybersecurity guide for students, I take ownership of the quality and impact of my work. Responsibility is the habit I'll carry into every project for the rest of my life.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="expedition">
+  <div class="section-num">04</div>
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label" style="color:var(--neon-orange)">&#9670; MY WORK</div>
+      <h2 class="section-title">EXPEDITION <span style="color:var(--neon-orange)">&amp; STEM</span></h2>
+      <div class="section-spray" style="color:var(--neon-blue)">engineering mode &#128293;</div>
+    </div>
+  </div>
+
+  <div class="card card-orange reveal spray-in" style="margin-bottom:2rem;">
+    <div class="card-title">YEAR-LONG EXPEDITION</div>
+    <p>Our year-long expedition explored <strong style="color:var(--neon-orange)">environmental sustainability and renewable energy</strong> &mdash; investigating how communities can reduce their carbon footprint through smarter technology and design. We examined real-world data on energy consumption, studied successful green initiatives, and connected the science of sustainability to the engineering solutions that make it possible. This expedition showed me that technology isn't neutral &mdash; it can either harm or heal the planet, and the choice is ours.</p>
+  </div>
+
+  <div class="subsection-label" style="color:var(--neon-orange)">&#9670; ENGINEERING DESIGN PROCESS</div>
+
+  <div class="process-timeline reveal">
+    <div class="process-step">
+      <div class="process-step-title">01 &#9670; DEFINE THE PROBLEM</div>
+      <p>We identified that many households waste energy simply because they lack real-time feedback on their usage. Without visibility into where energy goes, people can't make informed decisions. The problem wasn't a lack of solutions &mdash; it was a lack of awareness at the individual level.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-title">02 &#9670; RESEARCH</div>
+      <p>During research, we studied existing smart home energy monitors, analyzed utility data patterns, and looked at case studies of communities that reduced consumption through behavioral nudges. We discovered that even simple dashboards showing daily usage could reduce household energy waste by 10-15%.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-title">03 &#9670; BRAINSTORM</div>
+      <p>We generated ideas ranging from a physical LED energy gauge to a mobile app with gamified savings goals. We considered cost, accessibility, and how tech-savvy the average user would need to be. Ultimately, we narrowed our focus to a web-based dashboard concept that could work on any device.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-title">04 &#9670; PROTOTYPE</div>
+      <p>We designed a prototype dashboard that visualized energy usage in simple, color-coded categories &mdash; heating/cooling, appliances, lighting &mdash; with a daily summary and tips for reduction. I contributed to the front-end layout and helped define the data structure that would power the visualizations.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-title">05 &#9670; TEST &amp; ITERATE</div>
+      <p>Testing with peers revealed that our initial design was too cluttered. We simplified the layout, increased font sizes for readability, and added a "quick wins" section highlighting the easiest ways to save energy. Each round of feedback made the prototype sharper and more user-friendly.</p>
+    </div>
+  </div>
+
+  <div class="expedition-grid">
+    <div class="card card-orange reveal spray-in">
+      <div class="card-title">INDEPENDENT REAL-WORLD PROBLEM</div>
+      <p>For my independent focus, I chose <strong style="color:var(--neon-orange)">cybersecurity awareness for students</strong>. Most of my peers use the internet daily but don't understand basic threats like phishing, weak passwords, or public Wi-Fi risks. I created an educational guide breaking down these concepts in student-friendly language, with real examples and actionable steps. This project matters to me because my future career in ethical hacking starts with helping people understand why security matters &mdash; before they learn the hard way.</p>
+    </div>
+
+    <div class="card reveal spray-in" style="border-top:3px solid var(--neon-blue); box-shadow: 0 5px 30px rgba(0,207,255,0.08);">
+      <div class="card-title" style="color:var(--neon-blue)">STEM PROJECT &mdash; COMMUNITY CONNECT</div>
+      <p>My STEM project was <strong style="color:var(--neon-blue)">Community Connect</strong>, a social media platform designed specifically for homeless individuals and the organizations that serve them. The platform allows users to find nearby shelters, food banks, job programs, and medical resources &mdash; all in one place. I built the front-end interface with accessibility in mind, ensuring it works on low-end devices and slow connections. Community Connect represents everything I believe about technology: it should serve everyone, especially those who need it most. <a href="https://communityconnecthub.base44.app/" target="_blank">Visit Community Connect</a></p>
+      <div class="tags-row" style="margin-top:1rem;">
+        <span class="tag tag-blue">Social Media</span>
+        <span class="tag tag-blue">Web Development</span>
+        <span class="tag tag-blue">Accessibility</span>
+        <span class="tag tag-blue">Social Impact</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">JISHNU PREMKUMAR</div>
+  <div class="footer-spray">Amana Academy &#9670; Class of 2025 &#128293;</div>
+  <br>
+  <div class="footer-meta">// NJHS VICE PRESIDENT &nbsp;&#9670;&nbsp; TECH FAIR WINNER &nbsp;&#9670;&nbsp; FUTURE BUILDER //</div>
+  <div class="footer-quote">"Represent. Create. Inspire."</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  let mouseX = 0, mouseY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  const hoverTargets = document.querySelectorAll('.card, .badge, .nav-links a, .principle-card, .habit-card, .work-sample, .process-step, a');
+  hoverTargets.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const trailColors = ['#00ff88', '#ff0080', '#00cfff', '#ffe600', '#ff6a00'];
+  let lastTrailTime = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastTrailTime < 30) return;
+    lastTrailTime = now;
+
+    const dot = document.createElement('div');
+    dot.className = 'trail-dot';
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+    dot.style.background = trailColors[Math.floor(Math.random() * trailColors.length)];
+    dot.style.boxShadow = '0 0 6px ' + dot.style.background;
+    dot.style.width = (4 + Math.random() * 4) + 'px';
+    dot.style.height = dot.style.width;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 600);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      const isActive = a.getAttribute('href') === '#' + current;
+      a.style.color = isActive ? '#00ff88' : '';
+      a.style.textShadow = isActive ? '0 0 10px #00ff88' : '';
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const colors = ['#00ff88', '#ff0080', '#00cfff', '#ffe600', '#ff6a00', '#ff2244'];
+    for (let i = 0; i < 6; i++) {
+      const splat = document.createElement('div');
+      const size = 10 + Math.random() * 30;
+      splat.style.cssText = 'position:fixed;width:'+size+'px;height:'+size+'px;border-radius:50%;left:'+(e.clientX+(Math.random()-0.5)*80)+'px;top:'+(e.clientY+(Math.random()-0.5)*80)+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';pointer-events:none;z-index:9997;animation:splat 0.5s ease-out forwards;';
+      document.body.appendChild(splat);
+      setTimeout(() => splat.remove(), 600);
+    }
+  });
+
+  const splatStyle = document.createElement('style');
+  splatStyle.textContent = '@keyframes splat{0%{transform:scale(0);opacity:0.8}50%{transform:scale(1.5);opacity:0.4}100%{transform:scale(1);opacity:0}}';
+  document.head.appendChild(splatStyle);
+
+  let toggle = false;
+  setInterval(() => {
+    const name = document.querySelector('.hero-name');
+    if (!name) return;
+    toggle = !toggle;
+    if (toggle) {
+      name.style.textShadow = '0 0 15px rgba(255,0,128,0.6), 0 0 40px rgba(255,0,128,0.3)';
+    } else {
+      name.style.textShadow = '0 0 10px rgba(0,255,136,0.6), 0 0 30px rgba(0,255,136,0.3)';
+    }
+  }, 2000);
+
+  setTimeout(() => {
+    document.querySelectorAll('.side-image-container, .side-image-left').forEach(el => {
+      el.style.display = 'flex';
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+    });
+    document.querySelectorAll('.side-image-wrapper').forEach(el => {
+      el.style.display = 'block';
+      el.style.visibility = 'visible';
+    });
+  }, 500);
+</script>
+</body>
+</html>
